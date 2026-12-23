@@ -41,5 +41,5 @@ Python 3.13 · Flask 3 · PyTorch（CPU）/ torchvision · Pillow · SQLite · J
 
 ## 说明
 
-- 模型权重 43MB，超过 GitHub 网页端单文件 25MB 上限，因此**完整可运行包放在 Releases**，仓库内放源码与文档。
+- 模型权重 43MB，超过 GitHub 网页端单文件 25MB 上限，因此**完整可运行包放在 Releases**，仓库内只放项目说明文档。
 - 识别结果与药材资料仅供学习与课程演示，**不构成用药建议**，临床用药请遵医嘱。
