@@ -35,6 +35,14 @@ Windows 下也可直接双击 `1-首次安装.bat` → `启动百草学堂.bat`�
 | `templates/`、`static/` | 8 个 Jinja2 模板 + 墨绿宣纸风样式 |
 | `media/` | 167 张图鉴图、166 张闯关图 |
 
+## 团队成员
+
+| GitHub 账号 | 角色 |
+| --- | --- |
+| yi-qianqiu | 项目创建者、仓库维护 |
+| TO-ma228 | 小组成员 |
+| wowlnx | 小组成员 |
+
 ## 技术栈
 
 Python 3.13 · Flask 3 · PyTorch（CPU）/ torchvision · Pillow · SQLite · Jinja2
