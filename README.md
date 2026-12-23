@@ -54,7 +54,6 @@ macOS 或 Linux 把激活那行换成 `source .venv/bin/activate`。
 
 
 
-实验报告也是分开写的，各写自己那部分，最后一个人统稿。
 
 ## 几句说明
 
