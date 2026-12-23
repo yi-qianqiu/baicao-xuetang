@@ -1,53 +1,49 @@
-# 百草学堂 · 中草药识别 Web 站（Flask 版）
+# 百草学堂（Flask 版）
 
-课程作业「Web 综合实验（团队）」作品：上传一张中草药照片，返回**药材名、把握度、盛产地、性味归经、药效、用法用量与注意事项**，另配药材图鉴、识别闯关与数据统计三个页面。
+Web 综合实验（团队）的课程作业。上传一张中草药的照片，页面会给药材名和把握度，同时列出盛产地、性味归经、药效、用法用量这些资料。另外做了药材图鉴、识别闯关和数据统计三个页面。
 
-> **只想直接跑起来？** 到 [Releases](../../releases) 下载 **百草学堂_Flask分享包.zip**（约 47MB，含模型与全部素材），解压后按包内《组员使用说明.md》三步启动即可。
+想直接跑起来，去 Releases 下载 `baicao-xuetang_flask_v1.0.0.zip`（约 47MB，模型和图片都在里面），按包里的《组员使用说明.md》操作就行。
 
-## 功能
+## 怎么运行
 
-- **拍照识别**：ResNet18 迁移学习，163 类中草药；10 视角 TTA、纯分类概率排序，Top-1 98.8% / Top-3 99.4%（167 张示例图实测）
-- **知识库**：156 味药材，字段含别名、分类、性味、归经、盛产地、药效、主治、用法用量、注意事项
-- **药材图鉴**：按清热药、解表药等 18 个分类浏览，附详情页
-- **识别闯关**：随机出图答题，答题记录入库
-- **数据统计**：识别次数、较高可信占比、答题正确率（SQLite 持久化）
+Windows 上最省事。先装 Python 3.10 以上，安装时记得勾选 Add python.exe to PATH，然后：
 
-## 快速开始
+1. 解压压缩包
+2. 双击 `1-首次安装.bat`，等它把依赖装完（PyTorch 有两百多 MB，大概 5 到 15 分钟）
+3. 双击 `启动百草学堂.bat`，等十几秒，浏览器会自己打开 127.0.0.1:8020
+4. 不用了双击 `停止百草学堂.bat`，把端口放掉
+
+手动起也可以：
 
 ```
 python -m venv .venv
-.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
-python app.py                  # 默认 http://127.0.0.1:8020/
+python app.py
 ```
 
-Windows 下也可直接双击 `1-首次安装.bat` → `启动百草学堂.bat`（自动建环境、起服务、开浏览器）。
+macOS 或 Linux 把激活那行换成 `source .venv/bin/activate`。
 
-## 目录结构
+## 文件说明
 
-| 路径 | 说明 |
-| --- | --- |
-| `app.py` | 9 条路由：首页 / 图鉴 / 详情 / 识别 / 闯关 / 重置 / 统计 / 媒体 |
-| `app_config.py` | 端口、上传限制、路径与日志配置 |
-| `db.py` | sqlite3 两张表：`recognize_log`、`quiz_log`，首次运行自动建表 |
-| `core/predictor.py` | 推理：TTA、按中文名聚合、置信度分级、相似度提示 |
-| `ml_assets/` | 模型权重、`class_names.json`、`herb_knowledge.json`、特征库缓存 |
-| `templates/`、`static/` | 8 个 Jinja2 模板 + 墨绿宣纸风样式 |
-| `media/` | 167 张图鉴图、166 张闯关图 |
+- `app.py`：9 条路由，首页、图鉴、详情、识别、闯关、重置、统计和媒体
+- `app_config.py`：端口、上传大小限制、路径和日志
+- `db.py`：SQLite 两张表 recognize_log 和 quiz_log，第一次运行自动建
+- `core/predictor.py`：推理部分，TTA、按中文名合并概率、置信度分级
+- `ml_assets/`：模型权重、class_names.json、herb_knowledge.json、特征库缓存
+- `templates/`、`static/`：8 个 Jinja2 模板和页面样式
+- `media/`：167 张图鉴图、166 张闯关图
+
+技术上是 Python 3.13 + Flask 3 + PyTorch（CPU）+ torchvision + Pillow + SQLite，模型用 ResNet18 做迁移学习，分 163 类，加了 10 视角 TTA。拿 167 张示例图试过，Top-1 98.8%，Top-3 99.4%。
 
 ## 团队成员
 
-| GitHub 账号 | 角色 |
-| --- | --- |
-| yi-qianqiu | 项目创建者、仓库维护 |
-| TO-ma228 | 小组成员 |
-| wowlnx | 小组成员 |
+- yi-qianqiu：建仓库，维护代码和文档
+- TO-ma228：小组成员
+- wowlnx：小组成员
 
-## 技术栈
+## 几句说明
 
-Python 3.13 · Flask 3 · PyTorch（CPU）/ torchvision · Pillow · SQLite · Jinja2
+模型权重 43MB，超过 GitHub 网页端单文件 25MB 的限制，所以能直接跑的完整包放在 Releases，仓库里只留这份说明。
 
-## 说明
-
-- 模型权重 43MB，超过 GitHub 网页端单文件 25MB 上限，因此**完整可运行包放在 Releases**，仓库内只放项目说明文档。
-- 识别结果与药材资料仅供学习与课程演示，**不构成用药建议**，临床用药请遵医嘱。
+识别结果和药材资料是课程演示用的，不能当用药依据，真要用药还是听医生的。
